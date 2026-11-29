@@ -42,12 +42,16 @@ Clonar o repositório para o seu computador
 Sobre o armazenamento de dados:
 Os dados são armazenados localmente em um arquivo de banco de dados relacional chamado **_midia.db_**, gerenciado pelo SQLite.
 Na primeira execução do programa, a função _criar_tabela()_ (localizada em _database.py_) verifica se o banco e a tabela _midias_ existem; caso contrário, os cria automaticamente com as seguintes colunas:
-- ID
-- Titulo
-- Formato
-- Ano
-- Autor
-- Status
-- Progresso
-- Nota
-- Resenha
+- ID (INTEGER PRIMARY KEY AUTOINCREMENT): Identificador único da obra.
+- Titulo (TEXT NOT NULL); Título obrigatório da mídia.
+- Formato (TEXT NOT NULL): Categoria obrigatória da mídia.
+- Ano (INTEGER): Ano de lançamento.
+- Autor (TEXT): Autor responsável pela mídia.
+- Status (TEXT NOT NULL): Estágio atual de consumo.
+- Progresso (TEXT): Marcação livre de onde o usuário parou.
+- Nota (REAL): Avaliação numérica de 0.0 a 10.0.
+- Resenha (TEXT): Texto livre e opcional para resenha crítica/opinião do usuário.
+
+Todas as operações de inserção, alteração e exclusão executam _conn.conmit()_, garantindo que as informações permaneçam salvas mesmo após o encerramento do programa.
+
+------------------------------------------------------------------------------------------------------------------
