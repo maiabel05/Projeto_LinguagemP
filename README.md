@@ -40,7 +40,8 @@ Validação de entradas: Tratamento de impedir o cadastramento de obras com tít
 **Passo-a-passo para executar:**
 Clone o repositório para o seu computador (ou baixe e extraia o arquivo .zip pelo GitHub):
   bash
-   git clone [https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git](https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git)
+   git clone [https://github.com/maiabel05/Projeto_LinguagemP.git](https://github.com/maiabel05/Projeto_LinguagemP.git/)
+   
 ------------------------------------------------------------------------------------------------------------------
 
 **Sobre o armazenamento de dados:**
