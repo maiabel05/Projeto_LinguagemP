@@ -24,6 +24,27 @@ def criar_midia(
     conn.commit()
     conn.close()
 
+def listar_por_formato(formato: str, termo: str = "") -> list:
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    if termo.strip():
+        cursor.execute("""
+        SELECT * FROM midias
+        WHERE formato = ? AND titulo LIKE ?
+        ORDER BY atualizado_em DESC, titulo ASC
+        """, (formato, f"%{termo.strip()}%"))
+    else:
+        cursor.execute("""
+        SELECT * FROM midias
+        WHERE formato = ?
+        ORDER BY atualizado_em DESC, titulo ASC
+        """, (formato,))
+
+    resultados = cursor.fetchall()
+    conn.close()
+    return resultados
+
 def listar_status(status: str, termo: str = " ") -> list:
         conn = connect_db()
         cursor = conn.cursor()

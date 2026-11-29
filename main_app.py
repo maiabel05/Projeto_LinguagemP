@@ -5,6 +5,7 @@ from database import inicializar_banco
 from crud import (
     criar_midia,
     listar_status,
+    listar_por_formato,
     buscar_por_id,
     atualizar_midia,
     deletar_midia,
@@ -12,6 +13,8 @@ from crud import (
 
 FORMATOS = ["Livro", "Filme", "Série", "Anime", "Mangá", "HQ", "Desenho", "Outro"]
 STATUS = ["Quero ver", "Em andamento", "Concluído", "Pausado", "Abandonado"]
+ABAS_STATUS = ["Todas"] + STATUS
+
 
 class GerenciadorMidiasApp:
 
@@ -121,7 +124,7 @@ class GerenciadorMidiasApp:
 
         colunas = ("ID", "Título", "Formato", "Ano", "Autor", "Status", "Progresso", "Nota", "Resenha", "Atualizado em")
 
-        for status in STATUS:
+        for status in ABAS_STATUS:
             aba = ttk.Frame(self.notebook, padding = 6)
             self.notebook.add(aba, text = status)
 
@@ -157,6 +160,52 @@ class GerenciadorMidiasApp:
             tree.bind("<<TreeviewSelect>>", lambda event, t = tree: self.ao_selecionar_item(t))
             self.tabela_por_status[status] = tree
 
+        #Aba extra: Por Formato
+        aba_formato = ttk.Frame(self.notebook, padding = 6)
+        self.notebook.add(aba_formato, text = "Por Formato")
+
+        filtro_fmt_frame = ttk.Frame(aba_formato)
+        filtro_fmt_frame.pack(fill=tk.X, pady = (0, 6))
+
+        ttk.Label(filtro_fmt_frame, text = "Filtrar por formato:").pack(side=tk.LEFT, padx = (0, 6))
+        self.combo_filtro_formato = ttk.Combobox(
+            filtro_fmt_frame, values = FORMATOS, state = "readonly", width = 18
+        )
+        self.combo_filtro_formato.set(FORMATOS[0])
+        self.combo_filtro_formato.pack(side=tk.LEFT)
+        self.combo_filtro_formato.bind("<<ComboboxSelected>>", lambda _: self.recarregar_todas_abas())
+
+        self.tree_formato = ttk.Treeview(aba_formato, columns = colunas, show = "headings", selectmode = "browse")
+        self.tree_formato.heading ("ID", text = "ID")
+        self.tree_formato.heading ("Título", text = "Título")
+        self.tree_formato.heading ("Formato", text = "Formato")
+        self.tree_formato.heading ("Ano", text = "Ano")
+        self.tree_formato.heading ("Autor", text = "Autor")
+        self.tree_formato.heading ("Status", text = "Status")
+        self.tree_formato.heading ("Progresso", text = "Progresso")
+        self.tree_formato.heading ("Nota", text = "Nota")
+        self.tree_formato.heading ("Resenha", text = "Resenha")
+        self.tree_formato.heading ("Atualizado em", text = "Atualizado em")
+
+        self.tree_formato.column("ID", width = 40, anchor = "center")
+        self.tree_formato.column("Título", width = 220, anchor = "w")
+        self.tree_formato.column("Formato", width = 85, anchor = "center")
+        self.tree_formato.column("Ano", width = 60, anchor = "center")
+        self.tree_formato.column("Autor", width = 150, anchor = "w")
+        self.tree_formato.column("Status", width = 120, anchor = "center")
+        self.tree_formato.column("Progresso", width = 110, anchor = "center")
+        self.tree_formato.column("Nota", width = 60, anchor = "center")
+        self.tree_formato.column("Resenha", width = 200, anchor = "w")
+        self.tree_formato.column("Atualizado em", width = 120, anchor = "center")
+
+        scrollbar_fmt = ttk.Scrollbar(aba_formato, orient = tk.VERTICAL, command = self.tree_formato.yview)
+        self.tree_formato.configure(yscrollcommand = scrollbar_fmt.set)
+
+        self.tree_formato.pack(side = tk.LEFT, fill = tk.BOTH, expand=True)
+        scrollbar_fmt.pack(side = tk.RIGHT, fill = tk.Y)
+
+        self.tree_formato.bind("<<TreeviewSelect>>", lambda event, t = self.tree_formato: self.ao_selecionar_item(t))
+
     def _validar_campos(self):
 
         titulo = self.entry_titulo.get().strip()
@@ -165,13 +214,10 @@ class GerenciadorMidiasApp:
             return None
 
         formato = self.combo_formato.get()
-        ano_str = self.entry_ano.get().strip()
         autor = self.entry_autor.get().strip()
         status = self.combo_status.get()
         progresso = self.entry_progresso.get().strip()
-        nota_str = self.entry_nota.get().strip()
         resenha = self.text_resenha.get("1.0", tk.END).strip()
-        atualizado_em = None  # Este campo será preenchido automaticamente pelo banco de dados
 
         # Validação do ano
         ano_str = self.entry_ano.get().strip()
@@ -183,7 +229,7 @@ class GerenciadorMidiasApp:
             ano = int(ano_str)
 
         # Validação da nota
-        nota_str = self.entry_nota.get().strip()
+        nota_str = self.entry_nota.get().strip().replace(",", ".")
         nota = None
         if nota_str:
             try:
@@ -193,6 +239,7 @@ class GerenciadorMidiasApp:
             except ValueError:
                 messagebox.showerror("Erro de Validação", "A nota deve ser um número entre 0 e 10.")
                 return None
+
         return {
             "titulo": titulo,
             "formato": formato,
@@ -202,7 +249,6 @@ class GerenciadorMidiasApp:
             "progresso": progresso,
             "nota": nota,
             "resenha": resenha,
-            
         }
 
     def salvar_novo(self):
@@ -228,7 +274,6 @@ class GerenciadorMidiasApp:
         self._selecionar_aba_por_status(dados["status"])
         self.limpar_formulario()
         messagebox.showinfo("Sucesso", "Mídia atualizada com sucesso!")
-       # inicializar_banco()
 
     def deletar_selecionado(self):
         if self.midia_selecionada_id is None:
@@ -300,14 +345,15 @@ class GerenciadorMidiasApp:
         self.button_atualizar.config(state = tk.DISABLED)
         self.button_excluir.config(state = tk.DISABLED)
 
-    #Limpa a seleção na tabela
+        #Limpa a seleção na tabela
         for tree in self.tabela_por_status.values():
             tree.selection_remove(tree.selection())
+        self.tree_formato.selection_remove(self.tree_formato.selection())
 
     def recarregar_todas_abas(self):
         termo = self.entry_busca.get()
 
-        for idx, status in enumerate(STATUS):
+        for idx, status in enumerate(ABAS_STATUS):
             tree = self.tabela_por_status[status]
             for item in tree.get_children():
                 tree.delete(item)
@@ -330,14 +376,38 @@ class GerenciadorMidiasApp:
             #Atualiza a aba do notebook com o número de registros
             self.notebook.tab(idx, text = f"{status} ({len(registros)})")
 
+        #Atualiza a aba Por Formato
+        for item in self.tree_formato.get_children():
+            self.tree_formato.delete(item)
+
+        formato_selecionado = self.combo_filtro_formato.get()
+        registros_fmt = listar_por_formato(formato_selecionado, termo)
+        for row in registros_fmt:
+            self.tree_formato.insert("", tk.END, values = (
+                row["id"],
+                row["titulo"],
+                row["formato"],
+                row["ano"] if row["ano"] is not None else "",
+                row["autor"] if row["autor"] is not None else "",
+                row["status"],
+                row["progresso"] if row["progresso"] is not None else "",
+                row["nota"] if row["nota"] is not None else "",
+                row["resenha"] if row["resenha"] is not None else "",
+                row["atualizado_em"]
+            ))
+
+        indice_aba_formato = len(ABAS_STATUS)
+        self.notebook.tab(indice_aba_formato, text = f"Por Formato ({len(registros_fmt)})")
+
     def _selecionar_aba_por_status(self, status: str):
-        if status in STATUS:
-            index = STATUS.index(status)
+        if status in ABAS_STATUS:
+            index = ABAS_STATUS.index(status)
             self.notebook.select(index)
 
     def limpar_busca(self):
         self.entry_busca.delete(0, tk.END)
         self.recarregar_todas_abas()
+
 
 if __name__ == "__main__":
     inicializar_banco()
