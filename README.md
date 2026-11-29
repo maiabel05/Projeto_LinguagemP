@@ -33,4 +33,3 @@ Validação de entradas: Tratamento de impedir o cadastramento de obras com tít
 ------------------------------------------------------------------------------------------------------------------
 Pré-requisitos para funcionamento do projeto:
 - Possuir Python 3.10 ou versão superior instalada na máquina (nenhuma bibliotecca externa precisa ser instalada, pois o projeeto utiliza apenas módulos nativos).
-- IDE para funcionamento
