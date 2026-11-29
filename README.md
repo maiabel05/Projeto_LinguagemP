@@ -36,3 +36,9 @@ Pré-requisitos para funcionamento do projeto:
 
 Passo-a-passo para executar:
 Clonar o repositório para o seu computador
+
+------------------------------------------------------------------------------------------------------------------
+
+Sobre o armazenamento de dados:
+Os dados são armazenados localmente em um arquivo de banco de dados relacional chamado **_midia.db_**, gerenciado pelo SQLite.
+Na primeira execução do programa, a função _criar_tabela()_ (localizada em _database.py_) verifica se o banco e a tabela _midias_ existem; caso contrário, os cria automaticamente com as seguintes colunas:
