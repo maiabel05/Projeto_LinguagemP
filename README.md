@@ -89,3 +89,8 @@ Todas as operações de inserção, alteração e exclusão executam _conn.conmi
 1. Selecione a obra desejada da tabela de qualquer aba.
 2. Clique no botão **Excluir obra** no canto inferior esquerdo.
 3. Na janela de confirmação exibida pelo sistema, clique em **Sim (Yes)** para remover o registro permanentemente do banco de dados e atualizar os contadores das abas.
+
+------------------------------------------------------------------------------------------------------------------
+**Mudanças feitas após últimas análises:**
+- Adição de aba para filtrar por formato da mídia.
+- Status de pausado para as obras.
