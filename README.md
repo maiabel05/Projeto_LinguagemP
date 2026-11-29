@@ -34,11 +34,13 @@ Validação de entradas: Tratamento de impedir o cadastramento de obras com tít
 
 ------------------------------------------------------------------------------------------------------------------
 **Pré-requisitos para funcionamento do projeto:**
-- Possuir Python 3.10 ou versão superior instalada na máquina (nenhuma bibliotecca externa precisa ser instalada, pois o projeeto utiliza apenas módulos nativos).
-
+- Possuir Python 3.10 ou versão superior instalada na máquina (Nenhuma bibliotecca externa precisa ser instalada, pois o projeto utiliza apenas módulos nativos da biblioteca padrão do Python (sqlite3 para o banco de dados e tkinter para a interface gráfica).).
+- Para usuários Linux: Caso o Tkinter não venha habilitado por padrão na sua distribuição, instale-o via terminal com sudo apt install python3-tk.
+  
 **Passo-a-passo para executar:**
-Clonar o repositório para o seu computador
-
+Clone o repositório para o seu computador (ou baixe e extraia o arquivo .zip pelo GitHub):
+  bash
+   git clone [https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git](https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git)
 ------------------------------------------------------------------------------------------------------------------
 
 **Sobre o armazenamento de dados:**
