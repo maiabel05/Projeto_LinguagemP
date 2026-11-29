@@ -94,3 +94,8 @@ Todas as operações de inserção, alteração e exclusão executam _conn.conmi
 **Mudanças feitas após últimas análises:**
 - Adição de aba para filtrar por formato da mídia.
 - Status de pausado para as obras.
+
+------------------------------------------------------------------------------------------------------------------
+
+**Tela Inicial**
+[Inicial](https://github.com/maiabel05/Projeto_LinguagemP/issues/3#issue-6685553198)
