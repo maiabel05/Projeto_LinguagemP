@@ -309,26 +309,26 @@ class GerenciadorMidiasApp:
 
         for idx, status in enumerate(STATUS):
             tree = self.tabela_por_status[status]
-        for item in tree.get_children():
-            tree.delete(item)
+            for item in tree.get_children():
+                tree.delete(item)
 
-        registros = listar_status(status, termo)
-        for row in registros:
-            tree.insert("", tk.END, values = (
-                row["id"],
-                row["titulo"],
-                row["formato"],
-                row["ano"] if row["ano"] is not None else "",
-                row["autor"] if row["autor"] is not None else "",
-                row["status"],
-                row["progresso"] if row["progresso"] is not None else "",
-                row["nota"] if row["nota"] is not None else "",
-                row["resenha"] if row["resenha"] is not None else "",
-                row["atualizado_em"]
-            ))
+            registros = listar_status(status, termo)
+            for row in registros:
+                tree.insert("", tk.END, values = (
+                    row["id"],
+                    row["titulo"],
+                    row["formato"],
+                    row["ano"] if row["ano"] is not None else "",
+                    row["autor"] if row["autor"] is not None else "",
+                    row["status"],
+                    row["progresso"] if row["progresso"] is not None else "",
+                    row["nota"] if row["nota"] is not None else "",
+                    row["resenha"] if row["resenha"] is not None else "",
+                    row["atualizado_em"]
+                ))
 
-        #Atualiza a aba do notebook com o número de registros
-        self.notebook.tab(idx, text = f"{status} ({len(registros)})")
+            #Atualiza a aba do notebook com o número de registros
+            self.notebook.tab(idx, text = f"{status} ({len(registros)})")
 
     def _selecionar_aba_por_status(self, status: str):
         if status in STATUS:
