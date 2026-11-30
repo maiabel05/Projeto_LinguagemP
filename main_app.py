@@ -11,13 +11,15 @@ from crud import (
     deletar_midia,
 )
 
+#Constantes globais
 FORMATOS = ["Livro", "Filme", "Série", "Anime", "Mangá", "HQ", "Desenho", "Outro"]
 STATUS = ["Quero ver", "Em andamento", "Concluído", "Pausado", "Abandonado"]
 ABAS_STATUS = ["Todas"] + STATUS
 
-
+#Classe principal da interface gráfica que gerencia o estado da aplicação e os componentes visuais
 class GerenciadorMidiasApp:
-
+    
+    #Inicializa a janela principal, define dimensões, estados iniciais e carrega os dados na tela
     def __init__(self, root: tk.Tk):
         self.root = root
         self.root.title("Gerenciador de Mídias")
@@ -408,7 +410,7 @@ class GerenciadorMidiasApp:
         self.entry_busca.delete(0, tk.END)
         self.recarregar_todas_abas()
 
-
+#Ponto de entrada (inicialização)
 if __name__ == "__main__":
     inicializar_banco()
     root = tk.Tk()
