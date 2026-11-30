@@ -98,7 +98,7 @@ Todas as operações de inserção, alteração e exclusão executam _conn.conmi
 ------------------------------------------------------------------------------------------------------------------
 
 **Tela Inicial**
-![Inicial](
+![Inicial](https://private-user-images.githubusercontent.com/338642720/722906190-fe45da76-c7f9-4b31-91d7-9ce1e4736d91.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTU5OTk0MzUsIm5iZiI6MTc5NTk5OTEzNSwicGF0aCI6Ii8zMzg2NDI3MjAvNzIyOTA2MTkwLWZlNDVkYTc2LWM3ZjktNGIzMS05MWQ3LTljZTFlNDczNmQ5MS5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMTMwJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTEzMFQwMDM4NTVaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT0xNzQ2YjAzN2Y5ZjUwMjNhYmNjMTA2NGE4ZDYwNGM4OTg4MjVkMmUxMjIwMjhiOTg0MmJhYmVjMDllYmM5ZGEzJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.Bm1nkhCQVN330e7ry51MxamE3XnYgw503B35wigyjDk)
 
 **Caixa de seleção aberta com opções para filtrar por formato da mídia**
 ![FiltroM](
