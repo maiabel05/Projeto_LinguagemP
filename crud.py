@@ -45,10 +45,11 @@ def listar_por_formato(formato: str, termo: str = "") -> list:
     conn.close()
     return resultados
 
-def listar_status(status: str, termo: str = " ") -> list:
-        conn = connect_db()
-        cursor = conn.cursor()
+def listar_status(status: str | None = None, termo: str = "") -> list:
+    conn = connect_db()
+    cursor = conn.cursor()
 
+    if status and status not in ("Todas", "Todos"):
         if termo.strip():
             cursor.execute("""
             SELECT * FROM midias
@@ -61,10 +62,22 @@ def listar_status(status: str, termo: str = " ") -> list:
             WHERE status = ?
             ORDER BY atualizado_em DESC, titulo ASC
             """, (status,))
+    else:
+        if termo.strip():
+            cursor.execute("""
+            SELECT * FROM midias
+            WHERE titulo LIKE ?
+            ORDER BY atualizado_em DESC, titulo ASC
+            """, (f"%{termo.strip()}%",))
+        else:
+            cursor.execute("""
+            SELECT * FROM midias
+            ORDER BY atualizado_em DESC, titulo ASC
+            """)
 
-        resultados = cursor.fetchall()
-        conn.close()
-        return resultados
+    resultados = cursor.fetchall()
+    conn.close()
+    return resultados
 
 def buscar_por_id(midia_id: int):
         conn = connect_db()
