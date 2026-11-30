@@ -94,7 +94,15 @@ Todas as operações de inserção, alteração e exclusão executam _conn.conmi
 **Mudanças feitas após últimas análises:**
 - Adição de aba para filtrar por formato da mídia.
 - Status de pausado para as obras.
+- Problema em relação a aba "Todos" não apresentar todas as obras cadastradas corrigido.
 
+------------------------------------------------------------------------------------------------------------------
+**O que pode melhorar?**
+- Suporte para o usuário selecionar uma imagem local (pôster/capa) para representar cada obra.
+- Ampliação da lista de formatos de mídia suportados pelo sistema.
+- Adição de tags e gêneros para tornar os filtros de pesquisa mais precisos.
+- Novos campos para informar a plataforma onde a mídia está disponível e seu país de origem.
+  
 ------------------------------------------------------------------------------------------------------------------
 
 **Tela Inicial**
@@ -107,4 +115,4 @@ Todas as operações de inserção, alteração e exclusão executam _conn.conmi
 ![QueroVer](https://private-user-images.githubusercontent.com/338642720/722908046-ff4f4007-eaaa-4a50-936f-fda54835d0cd.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTU5OTk3MjgsIm5iZiI6MTc5NTk5OTQyOCwicGF0aCI6Ii8zMzg2NDI3MjAvNzIyOTA4MDQ2LWZmNGY0MDA3LWVhYWEtNGE1MC05MzZmLWZkYTU0ODM1ZDBjZC5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMTMwJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTEzMFQwMDQzNDhaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT02MTg4MzM3ZDVlMzJhMTkzNDc0MmJkODI4MzA4YjNhYzg2ZjRjZmFhYjljYzZjYzgzZDA2YTA1ODUzYWQyNTJhJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.8lPmtTOJ3zwPU_V2I05T1aFUVarRSg5hrdsw9nJ3zvo)
 
 **Demonstração:** **Tela quando salvar mídia**
-![Salvo](
+![Salvo](https://private-user-images.githubusercontent.com/338642720/722908988-6e4adc34-d3ed-4075-8c89-a87febdd0865.png?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTU5OTk4NzgsIm5iZiI6MTc5NTk5OTU3OCwicGF0aCI6Ii8zMzg2NDI3MjAvNzIyOTA4OTg4LTZlNGFkYzM0LWQzZWQtNDA3NS04Yzg5LWE4N2ZlYmRkMDg2NS5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjYxMTMwJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI2MTEzMFQwMDQ2MThaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT0zNjI5ZjA0YTZlOGIyZTIxMjBlYzQ2NGNiY2IxMTY3MWYxY2ZjNzhmNjkwY2ZjODdmYWQzZjM2Y2VhYmM0ZTBlJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZyZXNwb25zZS1jb250ZW50LXR5cGU9aW1hZ2UlMkZwbmcifQ.FeKL5nO3GXEa1GVavFjuZfOGbIhjWYDJ9z9eep7Gwag)
