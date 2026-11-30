@@ -1,7 +1,7 @@
-# Módulo de persistência que isola todas as operações SQL do CRUD (Create, Read, Update, Delete).
+#Módulo de persistência que isola todas as operações SQL do CRUD (Create, Read, Update, Delete).
 from database import connect_db
 
-# Insere um novo registro de mídia no banco aplicando limpeza de espaços extras nas entradas de texto.
+#Insere um novo registro de mídia no banco aplicando limpeza de espaços extras nas entradas de texto.
 def criar_midia(
         titulo: str,
         formato: str,
@@ -15,7 +15,7 @@ def criar_midia(
     conn = connect_db()
     cursor = conn.cursor()
 
-    # Utiliza placeholders (?) para prevenir injeção de SQL e garantir a tipagem segura dos dados.
+    #Utiliza placeholders (?) para prevenir injeção de SQL e garantir a tipagem segura dos dados.
     cursor.execute("""
     INSERT INTO midias (titulo, formato, ano, autor, status, progresso, nota, resenha)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -26,12 +26,12 @@ def criar_midia(
     conn.commit()
     conn.close()
 
-# Filtra os registros cadastrados pela categoria da mídia (Livro, Filme, Série, etc.) e pelo termo de pesquisa.
+#Filtra os registros cadastrados pela categoria da mídia (Livro, Filme, Série, etc.) e pelo termo de pesquisa.
 def listar_por_formato(formato: str, termo: str = "") -> list:
     conn = connect_db()
     cursor = conn.cursor()
 
-    # Aplica busca parcial (LIKE) quando há termo digitado ou retorna todas as obras daquele formato.
+    #Aplica busca parcial (LIKE) quando há termo digitado ou retorna todas as obras daquele formato.
     if termo.strip():
         cursor.execute("""
         SELECT * FROM midias
@@ -49,12 +49,12 @@ def listar_por_formato(formato: str, termo: str = "") -> list:
     conn.close()
     return resultados
 
-# Consulta as obras filtrando por status (ou retorna todas na aba geral) e aplica busca parcial por título.
+##Consulta as obras filtrando por status (ou retorna todas na aba geral) e aplica busca parcial por título.
 def listar_status(status: str | None = None, termo: str = "") -> list:
     conn = connect_db()
     cursor = conn.cursor()
 
-    # Filtra por um status específico quando não está na aba geral ("Todas"/"Todos").
+    #Filtra por um status específico quando não está na aba geral ("Todas"/"Todos").
     if status and status not in ("Todas", "Todos"):
         if termo.strip():
             cursor.execute("""
@@ -69,7 +69,7 @@ def listar_status(status: str | None = None, termo: str = "") -> list:
             ORDER BY atualizado_em DESC, titulo ASC
             """, (status,))
     else:
-        # Exibe todo o acervo cadastrado, aplicando apenas o filtro de pesquisa caso esteja preenchido.
+        #Exibe todo o acervo cadastrado, aplicando apenas o filtro de pesquisa caso esteja preenchido.
         if termo.strip():
             cursor.execute("""
             SELECT * FROM midias
@@ -86,7 +86,7 @@ def listar_status(status: str | None = None, termo: str = "") -> list:
     conn.close()
     return resultados
 
-# Recupera os dados completos de uma única obra a partir do seu ID para preencher o formulário de edição.
+#Recupera os dados completos de uma única obra a partir do seu ID para preencher o formulário de edição.
 def buscar_por_id(midia_id: int):
     conn = connect_db()
     cursor = conn.cursor()
@@ -100,7 +100,7 @@ def buscar_por_id(midia_id: int):
     conn.close()
     return midia
 
-# Atualiza as informações de uma obra existente e renova automaticamente o carimbo de data/hora (atualizado_em).
+#Atualiza as informações de uma obra existente e renova automaticamente o carimbo de data/hora (atualizado_em).
 def atualizar_midia(
         midia_id: int,
         titulo: str,
@@ -126,7 +126,7 @@ def atualizar_midia(
     conn.commit()
     conn.close()
 
-# Remove permanentemente um registro específico do banco de dados a partir do seu identificador único.
+#Remove permanentemente um registro específico do banco de dados a partir do seu identificador único.
 def deletar_midia(midia_id: int):
     conn = connect_db()
     cursor = conn.cursor()
